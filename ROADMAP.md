@@ -169,11 +169,27 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** fechar decisões de domínio (§2) e ter ambiente reproduzível com CI verde.
 
 **Estudar**
-- `chi`, `pgx/pgxpool`, Goose, sqlc, estrutura de projeto Go.
-- OpenAPI 3 e geração de tipos/clientes.
-- Testes de integração com PostgreSQL real (serviço no CI ou container).
-- AWS (paralelo, Cloud Practitioner Essentials a partir do módulo 3): IAM, regiões/AZs, responsabilidade compartilhada. Executar **L0** (§5) em conta sandbox.
-- Frontend (§3.1): mapa de pastas/rotas, `package.json`, entradas cliente/servidor, um formulário e um fluxo de dados do mock; fundamentos JS/TS/React conforme a necessidade.
+
+> Os estudos acompanham as tarefas da sprint; nada aqui precisa estar dominado antes de começar a codificar. Itens marcados como *comparação* ou *opcional* não são dependências obrigatórias.
+
+**Go**
+- [ ] Fundamentos de Go: `structs`, ponteiros, slices, maps, `errors` e módulos (`go mod`).
+- [ ] Estrutura de projeto Go; `chi` e `pgx/pgxpool`.
+
+**Banco de dados**
+- [ ] PostgreSQL: `NUMERIC` vs `BIGINT` em centavos (confirmar a decisão de §2.3), `CHECK` e constraints.
+- [ ] Goose: migrations versionadas e execução idempotente.
+- [ ] sqlc e geração de código tipado a partir das queries.
+
+**API e testes**
+- [ ] OpenAPI 3 e geração de tipos/clientes.
+- [ ] Testes de integração com PostgreSQL real (serviço no CI ou container).
+
+**AWS** (paralelo, Cloud Practitioner Essentials a partir do módulo 3)
+- [ ] IAM, regiões/AZs, responsabilidade compartilhada. Executar **L0** (§5) em conta sandbox.
+
+**Frontend** (§3.1)
+- [ ] Mapa de pastas/rotas, `package.json`, entradas cliente/servidor, um formulário e um fluxo de dados do mock; fundamentos JS/TS/React conforme a necessidade.
 
 **Implementar**
 - `go mod init`, `cmd/api/main.go`, configuração por variáveis de ambiente.
@@ -204,10 +220,22 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** schema correto e repositórios testados antes de qualquer endpoint de negócio.
 
 **Estudar**
-- Modelagem relacional de lançamentos financeiros, constraints e índices.
-- Estratégia de soft delete e integridade referencial.
-- Testes de repositório com banco real.
-- Frontend (§3.1): tipos/modelos e `src/lib` — entender o contrato de dados e os invariantes antes de congelar o schema.
+
+> Os estudos acompanham a sprint; não são pré-requisito para começar a codificar.
+
+**Go**
+- [ ] Interfaces implícitas em Go (satisfação estrutural, sem `implements`).
+- [ ] `errors.Is` e erros de domínio (sentinelas e wrapping).
+- [ ] Table-driven tests.
+
+**Banco de dados**
+- [ ] Modelagem relacional de lançamentos financeiros, constraints e índices.
+- [ ] Estratégia de soft delete e integridade referencial.
+- [ ] Dinheiro — **comparação/opcional:** `shopspring/decimal`/`NUMERIC` frente à representação escolhida **`int64` em centavos** (decisão de §2.3). Enquanto a decisão continuar int centavos, `shopspring/decimal` é **apenas estudo comparativo, não dependência obrigatória**.
+- [ ] Testes de repositório com banco real.
+
+**Frontend** (§3.1)
+- [ ] Tipos/modelos e `src/lib` — entender o contrato de dados e os invariantes antes de congelar o schema.
 
 **Implementar**
 - Migrations: `users`, `sources`, `categories`, `entries` com:
@@ -236,10 +264,21 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** login/cadastro funcionando fim-a-fim com sessão segura.
 
 **Estudar**
-- Argon2id e parâmetros de custo; armazenamento de sessão opaca.
-- Cookies, CSRF, CORS e rate limiting.
-- Boas práticas de OWASP para autenticação.
-- Frontend (§3.1): router, formulários (React Hook Form + Zod), validação, auth e estado de sessão.
+
+> Os estudos acompanham a sprint; não são pré-requisito para começar a codificar.
+
+**Go e HTTP**
+- [ ] `context.Context` e cancelamento/timeouts por requisição.
+- [ ] Middleware `chi` (auth, request ID, logging, CORS).
+
+**Autenticação e sessão**
+- [ ] Password hashing — **comparação:** Argon2id vs bcrypt; **implementar somente Argon2id**, já escolhido no roadmap.
+- [ ] Sessão opaca: cookies `HttpOnly`/`SameSite`, CSRF e CORS.
+- [ ] JWT vs sessão — **estudo de trade-offs:** manter **sessão opaca**; **não adicionar JWT** só por adicionar.
+- [ ] Rate limiting e boas práticas de OWASP para autenticação.
+
+**Frontend** (§3.1)
+- [ ] Router, formulários (React Hook Form + Zod), validação, auth e estado de sessão.
 
 **Implementar**
 - Cadastro e login e-mail + senha (RF001, parte tradicional).
@@ -273,9 +312,20 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** CRUD de classificações com inativação/cor e criação/listagem de lançamentos.
 
 **Estudar**
-- Regras de inativação e impacto em histórico.
-- Validação de payloads e consistência de centavos.
-- Frontend (§3.1): componentes (shadcn/Radix), React Query (`useQuery`/`useMutation`), query keys/invalidation, CRUD e estados loading/error/empty.
+
+> Os estudos acompanham a sprint; não são pré-requisito para começar a codificar.
+
+**Banco de dados**
+- [ ] Transações PostgreSQL/pgx (atomicidade entre operações).
+- [ ] SQLSTATE `23505` (unique) e `23503` (foreign key), mapeando para erros seguros/sem vazar detalhes internos.
+- [ ] Regras de inativação e impacto em histórico.
+
+**API**
+- [ ] DTOs e encoding/decoding JSON.
+- [ ] Contratos HTTP e validação de payloads; consistência de centavos.
+
+**Frontend** (§3.1)
+- [ ] Componentes (shadcn/Radix), React Query (`useQuery`/`useMutation`), query keys/invalidation, CRUD e estados loading/error/empty.
 
 **Implementar**
 - CRUD de `sources` e `categories`: nome, cor, ativação/inativação (RF006).
@@ -302,9 +352,18 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** fechar o núcleo financeiro e entregar números confiáveis.
 
 **Estudar**
-- Consultas de agregação, paginação e planos de execução.
-- Regime de caixa vs. competência e casos de borda (mês vazio, edição, exclusão).
-- Frontend (§3.1): search params/filtros, `analytics.ts`, Recharts e testes Vitest.
+
+> Os estudos acompanham a sprint; não são pré-requisito para começar a codificar.
+
+**Banco de dados**
+- [ ] Filtros com sqlc: parâmetros opcionais/queries variantes e as limitações de `COALESCE` em predicados.
+- [ ] Agregações `SUM`, `GROUP BY` e `DATE_TRUNC` (caixa vs. competência).
+- [ ] `EXPLAIN` e planos de execução; índices guiados pelas queries reais.
+- [ ] Total filtrado **independente da paginação** (agregação separada com o mesmo `WHERE`).
+- [ ] Regime de caixa vs. competência e casos de borda (mês vazio, edição, exclusão).
+
+**Frontend** (§3.1)
+- [ ] Search params/filtros, `analytics.ts`, Recharts e testes Vitest.
 
 **Implementar**
 - Edição e exclusão lógica de lançamentos (RF005), com reflexo imediato em listagens e totais.
@@ -332,9 +391,22 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 **Prioridade:** completar RF001 (Google) e deixar a aplicação empacotada. Kubernetes fica fora.
 
 **Estudar**
-- OAuth 2.0/OIDC com Google: authorization code + PKCE, `state`, validação de ID token e e-mail verificado.
-- Restrição de acesso por identidade allowlisted, incluindo login social.
-- Frontend (§3.1): limites SSR/SPA, build e env públicos, conexão com a API e condicionais de S3/CloudFront.
+
+> Os estudos acompanham a sprint; não são pré-requisito para começar a codificar.
+
+**OAuth e identidade**
+- [ ] OAuth 2.0/OIDC com Google: authorization code + PKCE, `state`, validação de ID token e e-mail verificado.
+- [ ] `golang.org/x/oauth2` + validação de identidade/token com segurança — **OAuth não é autenticação pronta**; não confiar no que vem do navegador.
+- [ ] Restrição de acesso por identidade allowlisted, incluindo login social.
+
+**Containers e deploy**
+- [ ] Docker multi-stage e Docker Compose.
+- [ ] Imagem final enxuta executando como usuário **não-root**.
+- [ ] Lab **ECS/Fargate** (L3, §5), opcional ao MVP.
+- [ ] Kubernetes/k3s — **opcional**, apenas leitura/experimento; não bloqueia o MVP.
+
+**Frontend** (§3.1)
+- [ ] Limites SSR/SPA, build e env públicos, conexão com a API e condicionais de S3/CloudFront.
 
 **Implementar**
 - Login com Google (RF001): validar identidade no backend; não confiar em dados do navegador.
