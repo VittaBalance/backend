@@ -10,6 +10,55 @@ O backend já está **estruturado** com base em **DDD + Clean Architecture**, ma
 
 **Data de referência:** 30/11/2026.
 
+### 1.1 Disponibilidade e ritmo sustentável
+
+A disponibilidade real do usuário é baixa no início e cresce depois. O roadmap deve caber nessa capacidade, não o contrário. Este é um projeto pessoal e de aprendizado: **prazo é previsão revisável, não meta de sucesso**.
+
+**Regra de carga (inequívoca)**
+
+- **Um sprint pode durar várias semanas.** A lista **Must** é o conjunto de itens para **fechar o sprint**, **não** uma meta semanal.
+- Em cada semana, escolher **uma única fatia Must pequena, vertical e com teste/aceite**; só então avançar para a próxima. Vertical significa que a fatia atravessa o necessário (ex.: uma rota + seu teste), não que se abre um monte de frentes ao mesmo tempo.
+- **Fechar o sprint só quando o Must estiver completo**, sem compensar tempo perdido com maratonas nem puxando trabalho adiante.
+- Planejar **~20 h como teto**, **não como quota obrigatória**. Com menos energia/disponibilidade na semana, **reduzir o plano** — não empurrar a fatia para caber.
+
+**Janelas de disponibilidade**
+
+| Janela | Período | Capacidade | Postura |
+| --- | --- | --- | --- |
+| Preparação | 30/11–13/12/2026 | **≤ 4 h/semana**, no máximo **8 h no total** | Preparar terreno; **não** exigir a fundação completa |
+| Ritmo principal | a partir de 13/12/2026 | ~**25 h/semana** | Planejar só ~20 h e guardar ~5 h de margem |
+
+**Período de preparação (30/11–13/12, ≤ 8 h no total).** Não é uma sprint de fundação; é preparação. Decomposição recomendada (ajustável):
+
+- ~2 h — decisões de domínio (§2): fechar fonte vs. categoria, datas, centavos, exclusão, allowlist.
+- ~2 h — ler e anotar **um** fluxo do frontend ponta a ponta até o mock (§3.1).
+- ~2 h — experimento pequeno em Go: um programa curto + um teste (familiaridade, não fundação).
+- ~1 h — ambiente/ferramentas: checar instalações (Go, Docker, Postgres, sqlc, Goose; acesso AWS sandbox só para verificar), sem montar stack.
+- ~1 h — planejar a primeira semana pós-13/12 (qual Must da Sprint 1 será atacado primeiro).
+
+Adiar explicitamente para depois de 13/12: **Docker Compose funcional, API, PostgreSQL, Goose, sqlc, CI e OpenAPI**; na AWS, apenas **checar instalação/acesso**, nada de labs hands-on.
+
+**Ritmo semanal a partir de 13/12 (~25 h disponíveis).** Planejar **~20 h** e reservar **~5 h de margem** — a margem absorve imprevistos e evita maratonas. Exemplo (ajustável):
+
+| Bloco | Horas/semana | Uso |
+| --- | --- | --- |
+| Estudo just-in-time | ~4 h | Só o necessário para a tarefa da semana |
+| Implementação | ~11 h | Fatias verticais do Must |
+| Teste/revisão/documentação | ~5 h | Aceite, testes, notas |
+| Margem | ~5 h | Imprevistos, atrasos, descanso |
+
+O tempo inclui estudo, implementação, depuração e teste — não é só teclado.
+
+**Prioridades e carryover.**
+
+- Cada sprint separa **Must** (um pequeno objetivo de aprendizagem + entrega vertical testada), **Should** (só com capacidade restante) e **Stretch** (opcional).
+- No fim da semana, **recarregar/reestimar apenas o Must incompleto**; Should/Stretch não cumpridos são adiados ou removidos. **Nunca** fazer maratona para recuperar atraso.
+- Estudo é checklist de apoio, não pré-requisito de domínio: marque o essencial para a tarefa e trate comparações/experimentos como opcionais.
+- **Estudo marca-se quando é aplicado.** Nem todo checkbox de estudo precisa ser cumprido no mesmo sprint ou na mesma semana: os checklists são um mapa de referência, não uma prova a zerar. Opções/comparações continuam **opcionais**.
+- Segurança essencial (hash, sessão, allowlist, ownership) **não** é rebaixada nem vira Stretch.
+
+**Prazos não definem sucesso.** As datas das sprints são estimativas para orientar o ritmo; conclusão depende da capacidade real e pode escorregar sem que o projeto tenha falhado.
+
 ### Requisitos do PDF (obrigatórios)
 
 | Código | Requisito |
@@ -39,7 +88,7 @@ Tudo além disso é **decisão de projeto** ou **opcional**, e está marcado com
 
 ## 2. Decisões de domínio a fechar antes das migrations
 
-Estas decisões devem ser registradas na primeira semana da Sprint 1, antes de congelar o schema. Quando houver recomendação pragmática, ela está indicada; a decisão final precisa ser confirmada com o produto.
+Estas decisões devem ser registradas no período de preparação (§1.1), antes de congelar o schema. Quando houver recomendação pragmática, ela está indicada; a decisão final precisa ser confirmada com o produto.
 
 ### 2.1 Fonte vs. categoria
 
@@ -106,25 +155,28 @@ O PDF menciona “administrador criado apenas por administrador”, mas o produt
 
 ## 3. Visão geral das sprints
 
-| Sprint | Período | Foco principal | RFs |
+As datas semanais originais foram **removidas dos cabeçalhos**: são **previsões revisáveis**, não promessas. O que importa é a ordem e as dependências. O início técnico é **após 13/12/2026**. As faixas abaixo são **aproximadas e revisáveis** (§1.1): o período real de cada etapa é **medido após 1–2 ciclos reais** de trabalho, e **cada semana fecha apenas uma fatia Must**. Etapas complexas (autenticação, dados financeiros/agregações, relatórios/dashboard) podem passar de 2 semanas com naturalidade. Nenhuma data garante conclusão.
+
+| Etapa | Foco principal | RFs | Dependência / estimativa |
 | --- | --- | --- | --- |
-| 1 | 30/11–13/12 | Fundação Go/Postgres/Compose/CI, decisões e contrato | base |
-| 2 | 14–20/12 | Domínio e schema (users, sources, categories, entries) | base RF003/4/6 |
-| 3 | 21–27/12 | Auth tradicional + sessão + login no React | RF001 (parte), RF002 |
-| 4 | 28/12–03/01 | Fontes/categorias e criação de receitas/despesas | RF006, RF003, RF004 |
-| 5 | 04–10/01 | CRUD completo, filtros, totais, extrato e dashboard | RF005, RF007, RF008 |
-| 6 | 11–17/01 | Google OAuth, containers e endurecimento | RF001 (restante) |
-| Pós-MVP | 18/01 em diante | Deploy real AWS, backup/restore, IaC, estudos opcionais | — |
+| Preparação (30/11–13/12) | Decisões de domínio, leitura de um fluxo do frontend, experimento Go, checagem de ambiente | — | ≤ 8 h no total |
+| 1 | Fundação incremental Go/Postgres/Compose/CI mínimo, contrato em esboço | base | após preparação; ~1–2 semanas (revisável) |
+| 2 | Domínio e schema (users, sources, categories, entries) | base RF003/4/6 | após 1; ~1–2+ semanas (revisável) |
+| 3 | Auth tradicional + sessão + login no React | RF001 (parte), RF002 | após 2; **~2+ semanas** (fatiar cadastro → login → logout → guarda) |
+| 4 | Fontes/categorias e criação de receitas/despesas | RF006, RF003, RF004 | após 3; ~2 semanas (revisável) |
+| 5 | CRUD completo, filtros, totais, extrato e dashboard | RF005, RF007, RF008 | após 4; **~2+ semanas** (fatiar totais → filtros → gráficos) |
+| 6 | Google OAuth, containers e endurecimento | RF001 (restante) | após 5; ~1–2 semanas (revisável) |
+| Pós-MVP | Deploy real AWS, backup/restore, IaC, estudos opcionais | — | após o MVP |
 
 Sprint 6 é a mais apertada. **Docker Compose e imagem de produção ficam nela; Kubernetes/EKS ficam fora do MVP** (ver §9). A **trilha de estudo do frontend** (§3.1) acompanha todas as sprints, junto das fatias que modificam o frontend.
 
 ### Trilha AWS paralela (labs, sem bloquear o MVP)
 
-O aprendizado prático de AWS corre **em paralelo às sprints**, em conta sandbox e recursos isolados, e **não** é pré-requisito para o MVP. A produção real só acontece depois do MVP funcional com autenticação e isolamento validados. Progressão detalhada em §5.
+O aprendizado prático de AWS corre **em paralelo às sprints**, em conta sandbox e recursos isolados, e **não** é pré-requisito para o MVP. Os labs são **Stretch** da trilha paralela: **nunca competem com o Must do MVP**; em semana apertada, o hands-on de AWS é adiado. A produção real só acontece depois do MVP funcional com autenticação e isolamento validados. Progressão detalhada em §5.
 
 | Fase | Janela | Laboratório (sandbox) | Bloqueia o MVP? |
 | --- | --- | --- | --- |
-| L0 | Sprint 1–2 | Conta sandbox, MFA/root, IAM mínimo + CLI, região, orçamento/alertas | Não |
+| L0 | Preparação–Sprint 2 | Conta sandbox, MFA/root, IAM mínimo + CLI, região, orçamento/alertas (na preparação, só checar acesso; criar recursos após 13/12) | Não |
 | L1 | Sprint 2–3 | Estático S3 + CloudFront/OAC (site de teste) | Não |
 | L2 | Sprint 4–5 | Adaptar app real: provar build SPA/prerender, deep links/login | Não (validação) |
 | L3 | Sprint 6 | Container Go multi-stage não-root → ECR → ECS/Fargate | Não |
@@ -164,13 +216,47 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 ## 4. Sprints detalhadas
 
-### Sprint 1 — 30/11 a 13/12: fundação, decisões e contrato
+### Período de preparação — 30/11 a 13/12 (≤ 8 h no total, sem fundação completa)
 
-**Prioridade:** fechar decisões de domínio (§2) e ter ambiente reproduzível com CI verde.
+**Objetivo:** preparar decisões, contexto e ambiente — não construir a fundação. Decomposição em §1.1.
+
+**Must (cabendo em 8 h)**
+- [ ] Fechar/registrar as decisões de domínio da §2 em notas (mesmo que provisórias).
+- [ ] Ler e anotar **um** fluxo do frontend ponta a ponta (evento → componente → estado → mock → UI) (§3.1).
+- [ ] Fazer um experimento Go pequeno: um programa curto + um teste (familiaridade).
+- [ ] Checar instalações necessárias (Go, Docker, Postgres, sqlc, Goose; acesso AWS sandbox só para verificar), sem montar stack.
+
+**Should (só se sobrar tempo)**
+- [ ] Esboçar rotas/contrato principais em rascunho de OpenAPI (sem publicação/formalização).
+
+**Stretch (opcional)**
+- [ ] Iniciar leitura de IAM/regiões do Cloud Practitioner Essentials.
+
+**Fora de escopo neste período:** Docker Compose funcional, API, migrations, sqlc, CI, OpenAPI formal e qualquer lab AWS hands-on.
+
+**Aceite mínimo**
+- Notas de decisão e de um fluxo do frontend registradas; experimento Go rodando; ambiente checado; primeira semana pós-13/12 planejada.
+
+---
+
+### Sprint 1 — fundação incremental e contrato (após 13/12; ~1–2 semanas, revisável)
+
+**Prioridade:** ter um esqueleto mínimo reproduzível (API + Postgres local) com um smoke test e CI básica verde. Decisões de domínio (§2) são **Must da preparação**, não se duplicam aqui.
+
+**Must / Should / Stretch (ajustável à capacidade)**
+- **Must (fatia 1):** `go mod init` + `cmd/api/main.go` mínimo, config necessária, `GET /healthz`, teste unitário do handler e CI mínima (`gofmt -l`, `go vet`, build, `go test`).
+- **Must (fatia 2):** Postgres local via Compose e **uma** migration Goose básica, com smoke test de inicialização e aplicação da migration.
+- **Should (fatias seguintes, já pertencentes à Sprint 1 mas não à primeira semana):** `GET /readyz` (checa banco), logger estruturado + request ID + shutdown gracioso, `sqlc` configurado e geração de query trivial, `Makefile` completo (`run`/`test`/`lint`/`migrate`/`sqlc`), esqueleto OpenAPI com health/erros, testes de integração no CI com serviço PostgreSQL, primeiras queries de negócio.
+- **Stretch:** `golangci-lint`, lint frontend no CI, refinos de logging.
+
+**Fatia mínima (aceite, uma por semana):**
+- **Fatia 1:** API inicia; `/healthz` responde 200; teste do handler e CI mínima passam.
+- **Fatia 2:** `docker compose up` sobe API + banco; migration Goose aplica de forma idempotente em banco limpo.
+- `/readyz`, sqlc, OpenAPI formal e integração de DB no CI entram nas fatias seguintes — **não são removidos**, apenas incrementais.
 
 **Estudar**
 
-> Os estudos acompanham as tarefas da sprint; nada aqui precisa estar dominado antes de começar a codificar. Itens marcados como *comparação* ou *opcional* não são dependências obrigatórias.
+> Os estudos acompanham as tarefas da sprint; nada aqui precisa estar dominado antes de começar a codificar. Itens marcados como *comparação* ou *opcional* não são dependências obrigatórias. Marque cada item **quando for aplicado**; não é preciso fechar todo o checklist no mesmo sprint/semana.
 
 **Go**
 - [ ] Fundamentos de Go: `structs`, ponteiros, slices, maps, `errors` e módulos (`go mod`).
@@ -185,39 +271,54 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 - [ ] OpenAPI 3 e geração de tipos/clientes.
 - [ ] Testes de integração com PostgreSQL real (serviço no CI ou container).
 
-**AWS** (paralelo, Cloud Practitioner Essentials a partir do módulo 3)
-- [ ] IAM, regiões/AZs, responsabilidade compartilhada. Executar **L0** (§5) em conta sandbox.
+**AWS** (paralelo e **Stretch**, Cloud Practitioner Essentials a partir do módulo 3)
+- [ ] IAM, regiões/AZs, responsabilidade compartilhada. Executar **L0** (§5) em conta sandbox **só se sobrar capacidade**; não compete com o Must.
 
 **Frontend** (§3.1)
 - [ ] Mapa de pastas/rotas, `package.json`, entradas cliente/servidor, um formulário e um fluxo de dados do mock; fundamentos JS/TS/React conforme a necessidade.
 
-**Implementar**
-- `go mod init`, `cmd/api/main.go`, configuração por variáveis de ambiente.
+**Implementar (uma fatia Must pequena por semana)**
+
+*Fatia 1 — API mínima (Must):*
+- `go mod init`, `cmd/api/main.go` mínimo e configuração necessária por variáveis de ambiente.
+- `GET /healthz` (liveness) respondendo 200.
+- Teste unitário/smoke do handler e GitHub Actions mínima (`gofmt -l`, `go vet`, build e `go test`).
+
+*Fatia 2 — banco local (Must):*
+- `docker-compose.yml` mínimo com API + PostgreSQL (volume nomeado e healthcheck).
+- Goose configurado; **uma** migration inicial básica (extensões/schema mínimo) e comando `up`.
+- Teste/smoke de que o serviço sobe e a migration aplica em banco limpo.
+
+*Fatias seguintes (Should):*
 - Harmonizar o esqueleto **DDD/Clean** existente (§7) ao subir config/db/logging, sem grande reorganização.
 - Logger estruturado (`log/slog`, JSON), request ID e encerramento gracioso.
-- `GET /healthz` (liveness) e `GET /readyz` (checa banco).
-- `docker-compose.yml` com API + PostgreSQL; volume nomeado e healthcheck.
-- Goose configurado; migration inicial (extensões, schema básico) e comando `up`.
+- `GET /readyz` (checa banco) — só quando não adicionar complexidade prematura.
 - sqlc configurado e primeiras queries triviais.
 - Esqueleto OpenAPI com health e convenções de erro.
 - `Makefile` (ou scripts) para `run`, `test`, `lint`, `migrate`, `sqlc`.
-- GitHub Actions: `gofmt -l`, `go vet`, build, testes unitários e integração com serviço PostgreSQL.
-- Registrar as decisões da §2 em `docs/decisoes.md` (ou seção no README).
+- Testes de integração com serviço PostgreSQL no CI.
 
 **Testar / aceite**
-- `docker compose up` sobe API e banco; `/healthz` responde 200; `/readyz` falha se o banco cair.
-- Migrations aplicam de forma idempotente; `goose status` limpo.
-- CI executa lint, build e testes em PR.
-- Decisões de domínio registradas e revisadas.
+- `docker compose up` sobe API e banco; `/healthz` responde 200.
+- A migration Goose inicial aplica de forma idempotente; `goose status` limpo.
+- CI executa format/build/testes em PR.
+- *(Fatias seguintes)* `/readyz` falha se o banco cair; migrações e testes de integração verdes no CI.
 - **Aceite de aprendizado frontend:** explicar uma tela e o caminho do dado até o mock (o que roda no cliente e no servidor).
 
 **Fora de escopo:** autenticação, implementação de novas telas, deploy em nuvem.
 
 ---
 
-### Sprint 2 — 14 a 20/12: domínio e schema
+### Sprint 2 — domínio e schema (após Sprint 1; ~1–2+ semanas, revisável)
 
 **Prioridade:** schema correto e repositórios testados antes de qualquer endpoint de negócio.
+
+**Must / Should / Stretch**
+- **Must:** migrations `users`/`sources`/`categories`/`entries` com constraints e índices, sqlc CRUD básico, camada de domínio com validações, seed/provisionamento idempotente, testes de repositório com banco real.
+- **Should:** testes extras de soft delete e integridade referencial, revisão de índices.
+- **Stretch:** estudo comparativo `NUMERIC`/`decimal` (opcional, não vira dependência).
+
+**Fatia mínima (aceite):** criar/ler lançamento respeitando constraints e isolamento por `user_id`; `goose up` em banco limpo sem surpresas.
 
 **Estudar**
 
@@ -259,9 +360,16 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 ---
 
-### Sprint 3 — 21 a 27/12: autenticação tradicional, sessão e React
+### Sprint 3 — autenticação tradicional, sessão e React (após Sprint 2; ~2+ semanas, revisável)
 
 **Prioridade:** login/cadastro funcionando fim-a-fim com sessão segura.
+
+**Must / Should / Stretch**
+- **Must:** cadastro/login e-mail+senha, allowlist, Argon2id, sessão opaca (hash do token, expiração, revogação), cookie `HttpOnly`/`SameSite`, logout, middleware de auth, rate limit, frontend de login/cadastro consumindo a API.
+- **Should:** CSRF double-submit se houver origem cruzada, tratamento de sessão expirada no frontend.
+- **Stretch:** métricas/observabilidade de auth, melhorias de UX de erro.
+
+**Fatia mínima (aceite):** cadastro → login → recarregar mantém sessão; logout invalida; e-mail fora da allowlist é recusado; usuário A não acessa recursos de B. **Sessão é fatiada em etapas verticais** (cadastro → login → logout → guarda de rota) e pode durar mais de uma semana.
 
 **Estudar**
 
@@ -307,9 +415,16 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 ---
 
-### Sprint 4 — 28/12 a 03/01: fontes, categorias, receitas e despesas
+### Sprint 4 — fontes, categorias, receitas e despesas (após Sprint 3; ~2 semanas, revisável)
 
 **Prioridade:** CRUD de classificações com inativação/cor e criação/listagem de lançamentos.
+
+**Must / Should / Stretch**
+- **Must:** CRUD de `sources`/`categories` com inativação e cor, criação/listagem de receitas e despesas, validações de backend, `user_id` sempre da sessão, formulários do frontend integrados.
+- **Should:** OpenAPI completo da fatia e tipos do frontend revisados, testes de contrato adicionais.
+- **Stretch:** duplicar lançamento, refinamentos de UX.
+
+**Fatia mínima (aceite):** criar/listar receita e despesa persistindo no Postgres; item inativado some das opções de criação e segue legível no histórico; categoria em receita é rejeitada.
 
 **Estudar**
 
@@ -347,9 +462,16 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 ---
 
-### Sprint 5 — 04 a 10/01: CRUD completo, filtros, totais, extrato e dashboard
+### Sprint 5 — CRUD completo, filtros, totais, extrato e dashboard (após Sprint 4; ~2+ semanas, revisável)
 
 **Prioridade:** fechar o núcleo financeiro e entregar números confiáveis.
+
+**Must / Should / Stretch**
+- **Must:** edição e exclusão lógica, filtros combinados, paginação, totais sobre o recorte completo, alternância caixa/competência, dashboard, frontend de extrato/dashboard via API.
+- **Should:** índices guiados pelas queries reais, testes de frontend adicionais.
+- **Stretch:** `EXPLAIN`/otimizações, exportações ou visualizações extras.
+
+**Fatia mínima (aceite):** fixtures conferem em ambos os regimes; filtros retornam o mesmo recorte na lista e nos totais; mês vazio retorna zeros/vazio; edição/exclusão reflete em extrato e dashboard. **Dashboard é fatiado** (totais → filtros → gráficos) e pode durar mais de uma semana.
 
 **Estudar**
 
@@ -386,9 +508,16 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 ---
 
-### Sprint 6 — 11 a 17/01: Google OAuth, containers e endurecimento
+### Sprint 6 — Google OAuth, containers e endurecimento (após Sprint 5; ~1–2 semanas)
 
 **Prioridade:** completar RF001 (Google) e deixar a aplicação empacotada. Kubernetes fica fora.
+
+**Must / Should / Stretch**
+- **Must:** Google OAuth (authorization code + PKCE, `state`, ID token e e-mail verificado) restrito à allowlist, `Dockerfile` multi-stage não-root, Compose “prod-like”, endurecimento básico, build/env do frontend.
+- **Should:** revisão de headers/limites, documentação de variáveis/segredos, testes de segurança adicionais.
+- **Stretch (trilha AWS separada, não compete com Must):** labs L1–L3 (S3/CloudFront, ECS/Fargate); Kubernetes/k3s apenas leitura/experimento.
+
+**Fatia mínima (aceite):** fluxo Google funciona com client próprio; `state` inválido e e-mail não verificado são rejeitados; container sobe não-root e passa healthcheck.
 
 **Estudar**
 
@@ -425,16 +554,16 @@ O aceite de cada etapa é **demonstrar compreensão** (explicar o fluxo, apontar
 
 **RFs:** RF001 (Google). A parte de criação de admin por admin é **adiada/não aplicável ao MVP** (sistema pessoal; ver §2.5).
 
-**Se a sprint apertar:** Google OAuth pode escorregar para a primeira semana pós-MVP, com decisão registrada. Não mover Kubernetes para dentro do MVP.
+**Se a sprint apertar:** carregar apenas o Must incompleto para a semana seguinte (Google OAuth pode escorregar sem drama, com decisão registrada); Should/Stretch são adiados. Não mover Kubernetes nem labs AWS para dentro do Must do MVP.
 
 ---
 
-## 5. Fase pós-MVP e trilha AWS — 18/01 em diante
+## 5. Fase pós-MVP e trilha AWS (após o MVP)
 
 A AWS aparece em **duas trilhas distintas**, que não devem ser confundidas:
 
-- **Laboratórios em paralelo (L0–L3):** aprendizado prático, em conta sandbox, começando já na Sprint 1–2. Recursos pequenos, descartáveis, sem dados financeiros reais. Não bloqueiam o MVP.
-- **Deploy real (L4–L5):** só depois do MVP funcional, **com autenticação e isolamento validados**. É quando o app real vai para produção.
+- **Laboratórios em paralelo (L0–L3):** aprendizado prático, em conta sandbox, começando após a preparação (Sprint 1–2). Recursos pequenos, descartáveis, sem dados financeiros reais. São **Stretch** e **não bloqueiam nem competem com o Must do MVP**.
+- **Deploy real (L4–L5):** só **após o MVP funcional**, com autenticação e isolamento validados. É quando o app real vai para produção.
 
 ### Princípios da trilha
 
@@ -446,7 +575,7 @@ A AWS aparece em **duas trilhas distintas**, que não devem ser confundidas:
 
 ### Progressão de laboratórios (L0 → L5)
 
-**L0 — Fundação de conta (Sprint 1–2, sem custo relevante)**
+**L0 — Fundação de conta (após a preparação, Sprint 1–2, sem custo relevante)**
 - Conta sandbox separada da conta de produção; **MFA no root**, root sem uso diário.
 - Usuário IAM de mínimo privilégio + **AWS CLI** configurada; definir **região**.
 - **AWS Budgets + alertas** de custo antes de criar recursos; revisar a fatura.
@@ -587,15 +716,9 @@ queries/                     # SQL para sqlc (se fora de infrastructure/database
 
 ## 8. CI, qualidade e AWS
 
-### GitHub Actions (desde a Sprint 1)
-- `gofmt -l`, `go vet`, `golangci-lint` (quando adicionado).
-- `go test ./... -race`.
-- Testes de integração com serviço PostgreSQL.
-- `sqlc generate` + diff (garante queries versionadas).
-- `goose up` em banco limpo.
-- Build da imagem Docker.
-- No frontend: typecheck, lint e testes Vitest.
-- Verificação de contrato OpenAPI.
+### GitHub Actions (desde a Sprint 1, ampliado incrementalmente)
+- **Mínimo obrigatório na primeira fatia:** `gofmt -l`, `go vet`, build e `go test`.
+- *Adicionado ao longo da Sprint 1 e seguintes:* `golangci-lint` (quando adicionado); `go test ./... -race`; testes de integração com serviço PostgreSQL; `sqlc generate` + diff (queries versionadas); `goose up` em banco limpo; build da imagem Docker; frontend (typecheck, lint, Vitest); verificação de contrato OpenAPI.
 
 ### Critérios para escolher AWS (pós-MVP)
 
@@ -632,9 +755,10 @@ Evitar: abstrações prematuras, interfaces sem segundo uso, camadas por moda, c
 
 ## 10. Ordem resumida e definição de pronto
 
-**Decisões e contrato → fundação/CI → schema/domínio → auth tradicional e React → classificações e lançamentos → CRUD/filtros/dashboard → Google/containers → AWS e operação → opcionais.** Em paralelo, sem bloquear o MVP, correr a **trilha AWS de laboratórios** (L0–L3); o **deploy real** só depois do MVP funcional com auth/isolamento validados. Junto de cada fatia, correr também a **trilha de estudo do frontend** (§3.1), lendo e explicando o código gerado por IA antes de modificá-lo.
+**Decisões e contrato → fundação/CI → schema/domínio → auth tradicional e React → classificações e lançamentos → CRUD/filtros/dashboard → Google/containers → AWS e operação → opcionais.** Em paralelo, **como Stretch e sem competir com o Must**, correr a **trilha AWS de laboratórios** (L0–L3); o **deploy real** só após o MVP funcional com auth/isolamento validados. Junto de cada fatia, correr também a **trilha de estudo do frontend** (§3.1), lendo e explicando o código gerado por IA antes de modificá-lo. A ordem é estável; o **ritmo é elástico** (§1.1): Must incompleto é recarregado, Should/Stretch são adiados.
 
 ### Definição de pronto (por entrega)
+- [ ] **Must** da fatia concluído e testado; Should é desejável e Stretch **não** é exigido para considerar a entrega pronta.
 - [ ] Requisito correspondente atendido e mapeado a RF.
 - [ ] Testes unitários e de integração verdes; contrato atualizado.
 - [ ] Autorização por ownership testada.
@@ -655,7 +779,8 @@ Evitar: abstrações prematuras, interfaces sem segundo uso, camadas por moda, c
 - [ ] Imagem não-root e Compose reproduzível.
 - [ ] Backup/restauração documentados (execução real fica no pós-MVP).
 
-### Definição de pronto dos laboratórios AWS (paralelo, não bloqueia MVP)
+### Definição de pronto dos laboratórios AWS (paralelo, Stretch, não bloqueia MVP)
+- [ ] Labs tratados como **Stretch**: não competem com o Must do MVP e podem ser adiados sem afetar a definição de pronto do MVP.
 - [ ] Conta sandbox com MFA no root, usuário IAM de mínimo privilégio, região e **budgets/alertas** configurados antes de recursos.
 - [ ] Lab estático S3+CloudFront/OAC concluído e **destruído** (ou documentado) ao final.
 - [ ] Build do frontend validado como SPA/prerender (deep links/refresh/login) **antes** de cogitar publicação; build padrão não tratado como S3-ready.
